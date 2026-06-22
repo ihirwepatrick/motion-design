@@ -3,13 +3,19 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "remotion studio",
-    "build": "remotion bundle",
-    "render": "remotion render src/index.ts IdentiqPromo out/identiq-promo.mp4 --codec=h264 --crf=18 --concurrency=2 --offthreadvideo-cache-size-in-bytes=536870912"
+    "dev": "node init && remotion studio",
+    "build": "node init && remotion bundle",
+    "render": "remotion render src/index.ts IdentiqPromo out/identiq-promo.mp4 --codec=h264 --crf=18 --concurrency=1 --offthreadvideo-cache-size-in-bytes=536870912",
+    "render:all": "npm run render:beretta-vo && npm run render:titanium-vo && npm run render:beretta-music && npm run render:titanium-music",
+    "render:beretta-vo": "remotion render src/index.ts IdentiqPromo-Beretta-VO out/identiq-promo-beretta-with-voice.mp4 --codec=h264 --crf=18 --concurrency=1 --offthreadvideo-cache-size-in-bytes=536870912",
+    "render:titanium-vo": "remotion render src/index.ts IdentiqPromo-Titanium-VO out/identiq-promo-titanium-with-voice.mp4 --codec=h264 --crf=18 --concurrency=1 --offthreadvideo-cache-size-in-bytes=536870912",
+    "render:beretta-music": "remotion render src/index.ts IdentiqPromo-Beretta-Music out/identiq-promo-beretta-music-only.mp4 --codec=h264 --crf=18 --concurrency=1 --offthreadvideo-cache-size-in-bytes=536870912",
+    "render:titanium-music": "remotion render src/index.ts IdentiqPromo-Titanium-Music out/identiq-promo-titanium-music-only.mp4 --codec=h264 --crf=18 --concurrency=1 --offthreadvideo-cache-size-in-bytes=536870912"
   },
   "dependencies": {
     "@remotion/cli": "4.0.481",
     "@remotion/google-fonts": "4.0.481",
+    "node-fetch": "^3.3.2",
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "remotion": "4.0.481"
